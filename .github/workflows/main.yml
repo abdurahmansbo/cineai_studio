@@ -21,6 +21,9 @@ jobs:
           flutter-version: '3.22.0'
           channel: 'stable'
           
+      - name: Create android/app folder
+        run: mkdir -p android/app
+          
       - name: Decode Keystore
         run: |
           echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > android/app/keystore.jks
